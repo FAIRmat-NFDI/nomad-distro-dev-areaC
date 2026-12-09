@@ -1,8 +1,26 @@
 keycloak:
   realm_name: fairdi_nomad_test
-
-meta:
-  deployment: example-oasis-simulation-reproduction
-
 services:
   mode: development
+meta:
+  deployment: example-oasis-area-c-development
+plugins:
+  entry_points:
+    include:
+      - 'nomad_gui.*'
+      - 'nomad_simulations.*'
+      - 'nomad_simulation_parsers.*'
+      - 'nomad_results_normalizer.*'
+      - 'electronicparsers:*'
+      - 'atomisticparsers:*'
+      - 'workflowparsers:*'
+      - 'runschema:*'
+      - 'simulationworkflowschema:*'
+      - 'systemnormalizer:*'
+      - 'dosnormalizer:*'
+      - 'bandstructurenormalizer:*'
+      - 'simulationworkflownormalizer:*'
+      - 'spectranormalizer:*'
+      - 'soapnormalizer:*'
+      - 'apps/1_all/1_entries'
+      - 'apps/2_theory/1_calculations'
