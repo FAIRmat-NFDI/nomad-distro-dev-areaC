@@ -3,3 +3,6 @@ keycloak:
 
 meta:
   deployment: example-oasis-simulation-reproduction
+
+services:
+  mode: development
