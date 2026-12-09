@@ -44,5 +44,8 @@ override-dependencies = ["nomad-simulations", "nomad-simulation-parsers", "nomad
 dev = ["poethepoet>=0.29.0"]
 
 [tool.poe.tasks]
-setup = "docker compose up -d"
-start = "nomad admin run appworker --dev"
+setup = "docker compose up -d --wait --wait-timeout 180"
+start = { cmd = "nomad admin run appworker --dev", deps = ["initialize"] }
+
+[tool.poe.tasks.initialize]
+cmd = "python -c \"from nomad import infrastructure; infrastructure.setup()\""

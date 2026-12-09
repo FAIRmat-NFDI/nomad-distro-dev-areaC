@@ -22,6 +22,11 @@ services:
   elastic:
     restart: "no"
     image: docker.elastic.co/elasticsearch/elasticsearch:7.17.27
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:9200/_cluster/health?wait_for_status=yellow&timeout=5s"]
+      interval: 5s
+      timeout: 10s
+      retries: 30
     environment:
       - ES_JAVA_OPTS=-Xms512m -Xmx1g
       - cluster.routing.allocation.disk.threshold_enabled=true
@@ -39,6 +44,11 @@ services:
   mongo:
     restart: "no"
     image: mongo:5.0.6
+    healthcheck:
+      test: ["CMD", "mongo", "--quiet", "--eval", "quit(db.adminCommand('ping').ok ? 0 : 1)"]
+      interval: 5s
+      timeout: 10s
+      retries: 30
     environment:
       - MONGO_DATA_DIR=/data/db
       - MONGO_LOG_DIR=/dev/null
