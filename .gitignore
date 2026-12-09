@@ -167,3 +167,6 @@ CLAUDE.md
 # Reproduction inputs are version controlled.
 !uv.lock
 !nomad.yaml
+
+# Generated local runtime data.
+/run/
