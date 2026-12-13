@@ -1,9 +1,10 @@
 name: Update Submodules and Create PR
 
 # Advances the submodule pointers of every starting base (main and each std/*
-# branch) to the tips of their tracked branches and opens one pull request per
-# base. Scheduled workflows only run from the default branch, so this file is
-# maintained on main and checks out the other bases explicitly.
+# branch except std/main, which mirrors main and is fast-forwarded to it) to the
+# tips of their tracked branches and opens one pull request per base. Scheduled
+# workflows only run from the default branch, so this file is maintained on main
+# and checks out the other bases explicitly.
 
 on:
   schedule:
@@ -23,7 +24,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           branches=$(gh api "repos/${GITHUB_REPOSITORY}/branches" --paginate \
-            --jq '[.[].name | select(. == "main" or startswith("std/"))]' | jq -c -s 'add')
+            --jq '[.[].name | select(. == "main" or (startswith("std/") and . != "std/main"))]' | jq -c -s 'add')
           echo "branches=${branches}" >> "$GITHUB_OUTPUT"
           echo "Updating: ${branches}"
 
